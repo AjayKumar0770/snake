@@ -1,0 +1,18 @@
+snake-game/
+├── index.html
+├── css/
+│   ├── style.css
+│   └── animations.css
+├── js/
+│   ├── game.js
+│   ├── snake.js
+│   ├── food.js
+│   ├── powerup.js
+│   └── achievements.js
+└── assets/
+    └── sounds/
+        ├── eat.mp3
+        ├── gameover.mp3
+        ├── powerup.mp3
+        ├── levelup.mp3
+        └── background.mp3

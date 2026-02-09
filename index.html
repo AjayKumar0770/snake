@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game - By Ajay Kumar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="user-info">
+        <div class="user-profile">
+            <i class="fas fa-user"></i>
+            <span id="username">Ajay-Kumar-01</span>
+        </div>
+        <div class="datetime">
+            <i class="fas fa-clock"></i>
+            <span id="current-time">2025-05-09 16:47:50 UTC</span>
+        </div>
+    </div>
+
+    <div class="game-wrapper">
+        <div class="game-container">
+            <div class="game-header">
+                <div class="score-container">
+                    <i class="fas fa-star"></i>
+                    <span>Score: </span>
+                    <span id="score">0</span>
+                </div>
+                <div class="high-score">
+                    <i class="fas fa-trophy"></i>
+                    <span>High Score: </span>
+                    <span id="highScore">0</span>
+                </div>
+                <div class="level-container">
+                    <i class="fas fa-level-up-alt"></i>
+                    <span>Level: </span>
+                    <span id="level">1</span>
+                </div>
+            </div>
+
+            <div class="game-controls">
+                <select id="difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                    <option value="extreme">Extreme</option>
+                </select>
+                <button id="startBtn"><i class="fas fa-play"></i> Start Game</button>
+                <button id="pauseBtn"><i class="fas fa-pause"></i> Pause</button>
+                <button id="settingsBtn"><i class="fas fa-cog"></i></button>
+            </div>
+
+            <canvas id="gameCanvas"></canvas>
+
+            <div class="game-status">
+                <div id="powerupStatus"></div>
+            </div>
+
+            <div class="mobile-controls">
+                <button class="direction-btn" data-direction="ArrowLeft">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <button class="direction-btn" data-direction="ArrowUp">
+                    <i class="fas fa-arrow-up"></i>
+                </button>
+                <button class="direction-btn" data-direction="ArrowDown">
+                    <i class="fas fa-arrow-down"></i>
+                </button>
+                <button class="direction-btn" data-direction="ArrowRight">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="sound-controls">
+                <button id="toggleSound"><i class="fas fa-volume-up"></i></button>
+            </div>
+        </div>
+
+        <div class="achievements-panel">
+            <h3>Achievements</h3>
+            <div id="achievementsList"></div>
+            <button id="toggleAchievements"><i class="fas fa-trophy"></i></button>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <h2>Settings</h2>
+            <div class="settings-group">
+                <h3>Theme</h3>
+                <select id="themeSelect">
+                    <option value="default">Default</option>
+                    <option value="dark">Dark</option>
+                    <option value="neon">Neon</option>
+                    <option value="retro">Retro</option>
+                </select>
+            </div>
+            <div class="settings-group">
+                <h3>Game Speed</h3>
+                <input type="range" id="speedSlider" min="1" max="10" value="5">
+            </div>
+            <div class="settings-group">
+                <h3>Sound Effects</h3>
+                <label>
+                    <input type="checkbox" id="bgMusicToggle" checked> Background Music
+                </label>
+                <label>
+                    <input type="checkbox" id="sfxToggle" checked> Sound Effects
+                </label>
+            </div>
+            <button id="closeSettings">Close</button>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameOverModal" class="modal">
+        <div class="modal-content">
+            <h2>Game Over!</h2>
+            <p>Your Score: <span id="finalScore">0</span></p>
+            <p>High Score: <span id="finalHighScore">0</span></p>
+            <div id="newAchievements"></div>
+            <button id="restartBtn">Play Again</button>
+        </div>
+    </div>
+
+    <!-- Achievement Notification -->
+    <div class="achievement" id="achievementNotification">
+        <i class="fas fa-trophy"></i>
+        <span id="achievementText"></span>
+    </div>
+
+    <!-- Game Scripts -->
+    <script src="js/snake.js"></script>
+    <script src="js/food.js"></script>
+    <script src="js/powerup.js"></script>
+    <script src="js/achievements.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
